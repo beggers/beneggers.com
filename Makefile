@@ -11,9 +11,11 @@ clean:
 test:
 	pytest
 
+# python -m beneggerscom.ssg.main
 .PHONY: content
 content: clean
-	python3 -m beneggerscom.ssg.main
+	cp index.html public/index.html
+	cp static/* public/
 
 .PHONY: gen-tf
 gen-tf:
@@ -27,16 +29,6 @@ deploy: gen-tf
 clear-caches:
 	./scripts/invalidate_caches.sh
 
-# Dev stuff
-
-.PHONY: js-dev
-js-dev:
-	cd web && OUT_DIR=../public_dev ./node_modules/.bin/vite build --watch
-
-.PHONY: js-prod
-js-prod:
-	cd web && npm run build
-
 .PHONY: continuous-test
 continuous-test:
 	find . | grep -v public | grep -v -e "^\./\." | entr -d pytest
@@ -45,32 +37,22 @@ continuous-test:
 dev-clean:
 	rm -rf public_dev/*
 
+# python -m beneggerscom.ssg.main --dev
 .PHONY: dev-content
 dev-content: dev-clean
-	python3 -m beneggerscom.ssg.main --dev
-
-.PHONY: dev-js-once
-dev-js-once:
-	cd web && OUT_DIR=../public_dev ./node_modules/.bin/vite build
+	cp index.html public_dev/index.html
+	cp static/* public_dev/
 
 .PHONY: server
-server: dev-content dev-js-once
+server:
 	python3 -m beneggerscom.dev_server.main
-
-.PHONY: only-server
-only-server:
-	find . | grep -v public | grep -v -e "^\./\." | entr -drz python3 -m beneggerscom.dev_server.main
 
 # Reloads everything on any file changes, including content.
 .PHONY: dev
-dev:
+dev: dev-content
 	find . | grep -v public | grep -v -e "^\./\." | entr -drz make server
 
 # Scripts and local stuff
-
-.PHONY: post
-post:
-	python3 -m beneggerscom.new_post.main
 
 .PHONY: output
 output:
