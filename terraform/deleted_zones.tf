@@ -1,3 +1,3 @@
-module "non_breaking_spaces_technical_bites" {
+module "sitemap" {
   source = "./removed_zone"
 }

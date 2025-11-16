@@ -50,28 +50,3 @@ output "index_cert_validation_record" {
   value = module.index.cert_validation_record
 }
 
-
-output "sitemap_cloudfront_distribution_id" {
-  value = module.sitemap.cloudfront_distribution_id
-}
-
-output "sitemap_hosted_zone_id" {
-  value = module.sitemap.hosted_zone_id
-}
-
-output "sitemap_bucket_id" {
-  value = module.sitemap.bucket_id
-}
-
-output "sitemap_bucket_regional_domain_name" {
-  value = module.sitemap.bucket_regional_domain_name
-}
-
-output "sitemap_cert_arn" {
-  value = module.sitemap.cert_arn
-}
-
-output "sitemap_cert_validation_record" {
-  value = module.sitemap.cert_validation_record
-}
-

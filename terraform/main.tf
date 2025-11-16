@@ -24,15 +24,3 @@ module "index" {
   source_hash    = filemd5("../public/index.html")
   zone_id        = aws_route53_zone.main.zone_id
 }
-
-module "sitemap" {
-  source = "./zone_deployment"
-
-  content_type   = "application/xml"
-  domain_aliases = []
-  file           = "sitemap.xml"
-  file_directory = "../public/"
-  fqdn           = "sitemap.${var.domainName}"
-  source_hash    = filemd5("../public/sitemap.xml")
-  zone_id        = aws_route53_zone.main.zone_id
-}
