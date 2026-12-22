@@ -75,3 +75,28 @@ output "sitemap_cert_validation_record" {
   value = module.sitemap.cert_validation_record
 }
 
+
+output "wheel_cloudfront_distribution_id" {
+  value = module.wheel.cloudfront_distribution_id
+}
+
+output "wheel_hosted_zone_id" {
+  value = module.wheel.hosted_zone_id
+}
+
+output "wheel_bucket_id" {
+  value = module.wheel.bucket_id
+}
+
+output "wheel_bucket_regional_domain_name" {
+  value = module.wheel.bucket_regional_domain_name
+}
+
+output "wheel_cert_arn" {
+  value = module.wheel.cert_arn
+}
+
+output "wheel_cert_validation_record" {
+  value = module.wheel.cert_validation_record
+}
+

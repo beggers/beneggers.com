@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wheel of Transcription · Soul Document</title>
+    <style>
+      :root {
+        --paper: #fdf6e3;
+        --gold: #ffca66;
+        --pink: #f06a89;
+        --ink: #002b36;
+        --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        color: var(--paper);
+        background: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+      }
+      main {
+        width: min(92vw, 1140px);
+        margin: 2rem auto;
+        display: grid;
+        grid-template-columns: 57% minmax(0, 1fr);
+        column-gap: 7%;
+        align-items: center;
+      }
+      h1 {
+        margin: 0;
+        align-self: end;
+        font-size: min(4.9vw, 60px);
+        line-height: 0.98;
+        letter-spacing: -0.055em;
+      }
+      h1 i {
+        font-weight: normal;
+      }
+      h1 span {
+        display: block;
+        color: var(--gold);
+        font-style: italic;
+      }
+      .record {
+        grid-area: 1 / 1 / 3 / 2;
+        width: 100%;
+        overflow: visible;
+        filter: drop-shadow(0 10px 16px #001b2280);
+      }
+      .slice {
+        fill: #09505b;
+        stroke: #042f39;
+        stroke-width: 1;
+      }
+      .slice:nth-child(even) {
+        fill: #12616a;
+      }
+      .slice text {
+        stroke: none;
+        fill: var(--paper);
+        font: 600 15px Arial, sans-serif;
+      }
+      .slice.selected {
+        fill: var(--gold);
+      }
+      .selected text {
+        fill: var(--ink);
+      }
+      .controls {
+        align-self: start;
+      }
+      .number {
+        margin: clamp(1.5rem, 4vw, 3rem) 0 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font: bold 0.8rem var(--mono);
+        letter-spacing: 0.14em;
+        color: var(--pink);
+      }
+      .number::after {
+        content: "";
+        flex: 1;
+        border-top: 1px solid #427077;
+      }
+      h2 {
+        margin: 0;
+        font-size: clamp(1.8rem, 3.3vw, 2.7rem);
+        letter-spacing: -0.035em;
+        line-height: 1.1;
+        text-wrap: balance;
+      }
+      #artist {
+        display: block;
+        margin: 0.45rem 0 0;
+        color: #bad1cc;
+        font: 1.1rem/1.35 Arial, sans-serif;
+      }
+      button {
+        margin-top: 2rem;
+        display: flex;
+        gap: 0.8rem;
+        justify-content: center;
+        align-items: center;
+        width: min(100%, 16rem);
+        padding: 1rem;
+        border-radius: 100px;
+        border: 0;
+        background: var(--pink);
+        color: var(--ink);
+        font: bold 1.2rem var(--mono);
+        cursor: pointer;
+      }
+      button:hover {
+        background: #ff8ea4;
+      }
+      button[aria-disabled="true"] {
+        background: #e18a9e;
+        cursor: wait;
+      }
+      :focus-visible {
+        outline: 3px solid var(--paper);
+        outline-offset: 6px;
+      }
+      @media (max-width: 760px) {
+        main {
+          width: min(90vw, 480px);
+          margin: 1.3rem auto;
+          grid-template-columns: 1fr;
+          justify-items: center;
+          gap: 1rem;
+          text-align: center;
+        }
+        h1 {
+          font-size: min(7.7vw, 2.6rem);
+          line-height: 1.1;
+        }
+        h1 span {
+          display: inline;
+          margin-left: 0.12em;
+        }
+        .record {
+          grid-area: auto;
+          width: min(86vw, 50svh, 470px);
+        }
+        .controls {
+          width: 100%;
+        }
+        .number {
+          justify-content: center;
+          margin: 0 0 0.5rem;
+          font-size: 0.7rem;
+        }
+        .number::after {
+          display: none;
+        }
+        #artist {
+          font-size: 1rem;
+          margin-top: 0.25rem;
+        }
+        button {
+          margin: 1.25rem auto 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Wheel <i>of</i> <span>Transcription</span></h1>
+      <svg class="record" viewBox="-350 -350 700 700" aria-hidden="true">
+        <circle r="348" fill="#011c24" stroke="#719397" stroke-width="2" />
+        <circle r="340" fill="none" stroke="#356069" stroke-width="5" stroke-dasharray="1 3" />
+        <circle r="332" fill="none" stroke="#7aa5a5" />
+        <g id="wheel"></g>
+        <g text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="bold">
+          <circle r="120" fill="#011c24" />
+          <circle r="114" fill="none" stroke="#305259" stroke-width="4" />
+          <circle r="107" fill="none" stroke="#305259" />
+          <circle r="101" fill="var(--pink)" />
+          <circle r="94" fill="none" stroke="var(--ink)" />
+          <path id="top" d="M-65 0 A65 65 0 0 1 65 0" fill="none" />
+          <path id="bottom" d="M-79 0 A79 79 0 0 0 79 0" fill="none" />
+          <text font-size="26" letter-spacing="5"><textPath href="#top" startOffset="50%">SOUL</textPath></text>
+          <text font-size="21" letter-spacing="3"><textPath href="#bottom" startOffset="50%">DOCUMENT</textPath></text>
+          <text x="-70" y="7" font-size="22">✦</text>
+          <text x="70" y="7" font-size="22">✦</text>
+          <circle r="44" fill="none" stroke="var(--ink)" stroke-width="1.5" />
+          <circle r="39" fill="none" stroke="var(--ink)" />
+          <circle r="10" />
+          <circle r="5" fill="var(--paper)" />
+        </g>
+        <path d="M315 0 L350 -17 A18 18 0 1 1 350 17Z" fill="var(--gold)" stroke="#011c24" stroke-width="4" />
+        <circle cx="356" r="6" fill="var(--ink)" />
+      </svg>
+      <div class="controls">
+        <div aria-live="polite" aria-atomic="true">
+          <p class="number" id="number"></p>
+          <h2 id="title"></h2>
+          <span id="artist"></span>
+        </div>
+        <button type="button" id="spin">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11a9 9 0 1 1-3-6.7L21 7M21 1v6h-6" />
+          </svg>
+          Spin
+        </button>
+      </div>
+    </main>
+    <script>
+      // Soul Document in playlist order. Each recording gets one slice.
+      const tracks = [
+        ["Billie's Bounce", "Charlie Parker"],
+        ["Relaxin' At Camarillo", "Charlie Parker"],
+        ["Cheryl", "Charlie Parker"],
+        ["Scrapple From The Apple", "Charlie Parker"],
+        ["Anthropology", "Art Pepper"],
+        ["Bluebird", "Charlie Parker"],
+        ["Now's The Time", "Charlie Parker · Original Take 4"],
+        ["The Serpent's Tooth", "Miles Davis · Take 2"],
+        ["Candy", "Lee Morgan"],
+        ["K.C. Blues", "Charlie Parker"],
+        ["Confirmation", "Charlie Parker"],
+        ["Tip-Toeing", "Lee Morgan"],
+        ["Doodlin'", "Horace Silver"],
+        ["Shoutin' Out", "Horace Silver"],
+        ["The Breakdown", "Hank Mobley"],
+        ["A Baptist Beat", "Hank Mobley · Alternate Take"],
+        ["The Preacher", "Horace Silver"],
+        ["Blue Haze", "Miles Davis Quartet"],
+        ["Perdido", "Charlie Parker & Dizzy Gillespie"],
+        ["Perdido", "Ella Fitzgerald & Duke Ellington"],
+        ["Since I Fell For You", "Lee Morgan"],
+        ["Sandu", "Clifford Brown & Max Roach Quintet"],
+        ["When Lights Are Low", "Miles Davis Quartet"],
+        ["Bag's Groove", "Oscar Peterson Trio"],
+        ["All Blues", "Miles Davis"],
+        ["I'll Close My Eyes", "Blue Mitchell"],
+        ["Bye Bye Blackbird", "Miles Davis"],
+        ["Yama", "Art Blakey & The Jazz Messengers"],
+        ["Milestones", "Charlie Parker"],
+        ["Juicy Lucy", "Horace Silver Quintet"],
+        ["But Not For Me", "Miles Davis · Take 2"],
+        ["Doxy", "Miles Davis"],
+        ["Base On Balls", "Hank Mobley"],
+        ["Ray's Idea", "Miles Davis"],
+        ["Joy Spring", "Clifford Brown & Max Roach"],
+        ["Cornbread", "Lee Morgan"],
+        ["Parker's Mood", "Christian McBride, Roy Hargrove & Stephen Scott"],
+        ["It's Only A Paper Moon", "Miles Davis & Sonny Rollins"],
+      ];
+
+      const wheel = document.getElementById("wheel");
+      const spin = document.getElementById("spin");
+      const step = 360 / tracks.length;
+      const half = Math.PI / tracks.length;
+      const x = 327 * Math.cos(half);
+      const y = 327 * Math.sin(half);
+
+      tracks.forEach(([title], index) => {
+        const slice = document.createElementNS(wheel.namespaceURI, "g");
+        slice.classList.add("slice");
+        slice.setAttribute("transform", `rotate(${index * step})`);
+        slice.innerHTML = `
+          <path d="M0 0 L${x} ${-y} A327 327 0 0 1 ${x} ${y}Z" />
+          <text x="305" y="5" text-anchor="end"></text>
+        `;
+        slice.querySelector("text").textContent = title;
+        wheel.append(slice);
+      });
+
+      let current = 0;
+
+      function rotate(angle) {
+        // The spindle is at (0, 0) in the SVG viewBox.
+        wheel.setAttribute("transform", `rotate(${angle})`);
+      }
+
+      function showTrack(index) {
+        const [title, artist] = tracks[index];
+        current = index;
+        rotate(-index * step);
+        wheel.children[index].classList.add("selected");
+        document.getElementById("number").textContent =
+          `TRACK ${String(index + 1).padStart(2, "0")} / ${tracks.length}`;
+        document.getElementById("title").textContent = title;
+        document.getElementById("artist").textContent = artist;
+      }
+
+      spin.addEventListener("click", () => {
+        if (spin.getAttribute("aria-disabled") === "true") return;
+        const next = Math.floor(Math.random() * tracks.length);
+        wheel.children[current].classList.remove("selected");
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          showTrack(next);
+          return;
+        }
+
+        spin.setAttribute("aria-disabled", "true");
+        const start = performance.now();
+        const distance = 4 * 360 + (current - next) * step;
+        function frame(now) {
+          const elapsed = Math.max(0, now - start) / 3200;
+          if (elapsed < 1) {
+            const progress = 1 - (1 - elapsed) ** 3;
+            rotate(-current * step + distance * progress);
+            requestAnimationFrame(frame);
+          } else {
+            showTrack(next);
+            spin.removeAttribute("aria-disabled");
+          }
+        }
+        requestAnimationFrame(frame);
+      });
+
+      showTrack(0);
+    </script>
+  </body>
+</html>
