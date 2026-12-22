@@ -14,6 +14,7 @@ test:
 # python -m beneggerscom.ssg.main
 .PHONY: content
 content: clean
+	mkdir -p public
 	cp index.html public/index.html
 	cp static/* public/
 
@@ -40,6 +41,7 @@ dev-clean:
 # python -m beneggerscom.ssg.main --dev
 .PHONY: dev-content
 dev-content: dev-clean
+	mkdir -p public_dev
 	cp index.html public_dev/index.html
 	cp static/* public_dev/
 

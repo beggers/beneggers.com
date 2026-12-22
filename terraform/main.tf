@@ -24,3 +24,15 @@ module "index" {
   source_hash    = filemd5("../public/index.html")
   zone_id        = aws_route53_zone.main.zone_id
 }
+
+module "wheel" {
+  source = "./zone_deployment"
+
+  content_type   = "text/html"
+  domain_aliases = []
+  file           = "wheel.html"
+  file_directory = "../public/"
+  fqdn           = "wheel.${var.domainName}"
+  source_hash    = filemd5("../public/wheel.html")
+  zone_id        = aws_route53_zone.main.zone_id
+}
