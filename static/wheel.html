@@ -4,6 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Wheel of Transcription · Soul Document</title>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,
+      <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+        <circle cx='15' cy='17' r='14' fill='%23002b36' stroke='%236dd4c2' stroke-width='1.5'/>
+        <path d='M4 16 Q5 9 12 6 M18 28 Q25 26 26 19' fill='none' stroke='%2345878d' stroke-width='2'/>
+        <circle cx='15' cy='17' r='8' fill='%23f06a89'/>
+        <path d='M12 15v1 M18 15v1 M13 19q2 3 4 0' fill='none' stroke='%23002b36' stroke-width='2' stroke-linecap='round'/>
+        <path d='M25 0 Q26 6 32 7 Q26 8 25 14 Q24 8 18 7 Q24 6 25 0' fill='%23ffca66'/>
+      </svg>" />
     <style>
       :root {
         --paper: #fdf6e3;
@@ -69,6 +77,23 @@
       }
       .selected text {
         fill: var(--ink);
+      }
+      #confetti {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      #confetti span {
+        position: absolute;
+        width: 7px;
+        height: 13px;
+        border-radius: 2px;
+      }
+      #confetti .sparkle {
+        width: 16px;
+        height: 16px;
+        clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
       }
       .controls {
         align-self: start;
@@ -210,6 +235,7 @@
         </button>
       </div>
     </main>
+    <div id="confetti" aria-hidden="true"></div>
     <script>
       // Soul Document in playlist order. Each recording gets one slice.
       const tracks = [
@@ -255,6 +281,8 @@
 
       const wheel = document.getElementById("wheel");
       const spin = document.getElementById("spin");
+      const confetti = document.getElementById("confetti");
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
       const step = 360 / tracks.length;
       const half = Math.PI / tracks.length;
       const x = 327 * Math.cos(half);
@@ -290,11 +318,42 @@
         document.getElementById("artist").textContent = artist;
       }
 
+      function celebrate() {
+        const record = document.querySelector(".record").getBoundingClientRect();
+        const colors = ["var(--gold)", "var(--pink)", "#6dd4c2", "var(--paper)"];
+
+        for (let i = 0; i < 64; i++) {
+          const piece = document.createElement("span");
+          if (i % 5 === 0) piece.className = "sparkle";
+          piece.style.left = record.left + record.width / 2 + "px";
+          piece.style.top = record.top + record.height / 2 + "px";
+          piece.style.background = colors[i % colors.length];
+          confetti.append(piece);
+
+          // Launch from the spindle, then tumble down under gravity.
+          const angle = (Math.random() - 0.5) * Math.PI;
+          const speed = record.width * (0.9 + Math.random() * 1.3);
+          const turns = (Math.random() - 0.5) * 1440;
+          const frames = Array.from({ length: 21 }, (_, frame) => {
+            const t = frame / 20;
+            const x = speed * Math.sin(angle) * t;
+            const y = record.height * 2.6 * t * t - speed * Math.cos(angle) * t;
+            return {
+              transform: `translate(${x}px, ${y}px) rotate(${turns * t}deg) rotateY(${1080 * t}deg)`,
+              opacity: Math.min(1, (1 - t) * 3),
+            };
+          });
+          const animation = piece.animate(frames, 1100 + Math.random() * 500);
+          animation.onfinish = () => piece.remove();
+        }
+      }
+
       spin.addEventListener("click", () => {
         if (spin.getAttribute("aria-disabled") === "true") return;
+        confetti.replaceChildren();
         const next = Math.floor(Math.random() * tracks.length);
         wheel.children[current].classList.remove("selected");
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        if (reducedMotion.matches) {
           showTrack(next);
           return;
         }
@@ -311,6 +370,7 @@
           } else {
             showTrack(next);
             spin.removeAttribute("aria-disabled");
+            if (!reducedMotion.matches) celebrate();
           }
         }
         requestAnimationFrame(frame);
