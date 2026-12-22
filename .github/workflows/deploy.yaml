@@ -47,6 +47,8 @@ jobs:
 
       - name: Set up Terraform
         uses: hashicorp/setup-terraform@v3.0.0
+        with:
+          terraform_wrapper: false
 
       - name: Initialize Terraform
         run: |
@@ -63,7 +65,21 @@ jobs:
         uses: unfor19/install-aws-cli-action@v1
 
       - name: Deploy
-        run: make deploy
+        working-directory: terraform
+        shell: bash
+        run: |
+          terraform plan -input=false -out="$RUNNER_TEMP/site.tfplan"
+          # Only apply updates to existing site files without an interactive prompt.
+          terraform show -json "$RUNNER_TEMP/site.tfplan" | jq -e '
+            all(.resource_changes[];
+              .change.actions == ["no-op"] or .change.actions == ["read"] or
+              (.change.actions == ["update"] and (
+                (.type == "aws_s3_object" and .name == "index" and .change.after.key == "index.html") or
+                (.type == "aws_acm_certificate" and .change.before == .change.after)
+              ))
+            ) or error("Review infrastructure changes before deploying site files")
+          '
+          terraform apply -input=false "$RUNNER_TEMP/site.tfplan"
 
       - name: Clear caches
         run: make clear-caches
